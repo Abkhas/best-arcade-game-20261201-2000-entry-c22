@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VOID SACRIFICE — Make the best arcade game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: #F7F1E3; }
+  body { font-family: sans-serif; color: #1B1410; }
+  #stage { display: block; margin: 0 auto; width: 1280px; height: 720px; max-width: 100vw; }
+  #hud-line { text-align: center; font-size: 15px; padding: 8px 0 16px; color: #3A2E22; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="hud-line">[S] SACRIFICE 1 LIFE → SCORE ×2 · [F] OFFER 15 · [B] BURST 10 · [O] LOCK 5 · [P] PAUSE · ENTER RESTARTS</div>
+<script type="module">
+  import { createGame, stepGame, pressKey, drawGame } from './src/main.js';
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const game = createGame();
+  window.addEventListener('keydown', (e) => {
+    pressKey(game, e.key);
+    if (e.key === 'Enter' && game.state.over) location.reload();
+  });
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    stepGame(game, dt);
+    drawGame(game, ctx);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
